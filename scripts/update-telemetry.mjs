@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
  * update-telemetry.mjs
- * JexyDev Systems Engineering — Dynamic Telemetry Synchronization
+ * JexyDev — Verified Repository Snapshot Synchronization
  *
  * Updates the <!-- TELEMETRY:START --> ... <!-- TELEMETRY:END --> block in README.md
- * with precise human-readable UTC/WIB synchronization timestamps and verified engineering metrics.
+ * with UTC/WIB timestamps and reproducible repository facts.
  *
  * Requirements: Node.js 20+. Zero external npm dependencies.
  */
@@ -32,7 +32,7 @@ function formatHumanTimestamp(date) {
   const wibYear = wibDate.getUTCFullYear();
   const wibHours = String(wibDate.getUTCHours()).padStart(2, '0');
 
-  return `${day} ${month} ${year}, ${utcHours}:${minutes}:${seconds} UTC │ ${wibDay} ${wibMonth} ${wibYear}, ${wibHours}:${minutes}:${seconds} WIB`;
+  return `${day} ${month} ${year}, ${utcHours}:${minutes}:${seconds} UTC | ${wibDay} ${wibMonth} ${wibYear}, ${wibHours}:${minutes}:${seconds} WIB`;
 }
 
 function pad(str, width) {
@@ -44,15 +44,15 @@ function buildTelemetryBlock(now) {
 
   const lines = [
     '```',
-    '╔═══════════════════════════════════════════════════════════════════════════════════════╗',
-    '║                   JEXYDEV // SYSTEM TELEMETRY & WORKSPACE PULSE                       ║',
-    '╠═══════════════════════════════════════════════════════════════════════════════════════╣',
-    `║  Last Synchronized : ${pad(timeStr, 65)}║`,
-    '║  Lifecycle Velocity: 3,700+ Production Commits Across Repositories (Full Performance) ║',
-    '║  Codebase Scale    : 302,189 LoC · 83 Prisma Models · 659 API Endpoints (berseka.id)  ║',
-    '║  Hardware Telemetry: Modbus RS485 RTU · CRC16 · 4 Relays Automated (Bitanic)          ║',
-    '║  Workspace Status  : ALL PRODUCTION REPOSITORIES SYNCHRONIZED & OPERATIONAL           ║',
-    '╚═══════════════════════════════════════════════════════════════════════════════════════╝',
+    '+-----------------------------------------------------------------------------+',
+    '| JEXYDEV // VERIFIED REPOSITORY SNAPSHOT                                     |',
+    '+-----------------------------------------------------------------------------+',
+    `| Last Synchronized : ${pad(timeStr, 56)}|`,
+    '| BERSEKA (private) : 1,374 / 2,437 non-merge commits (HEAD) | 83 Prisma      |',
+    '|                     662 route definitions (54 files) | 76 API test files    |',
+    '| Bitanic (private) : 35 / 458 non-merge commits (HEAD) | 41 models, 49 migr. |',
+    '| CI Stack          : PHP 8.4 + SQLite & PostgreSQL 17 | Node 22 + Vite       |',
+    '+-----------------------------------------------------------------------------+',
     '```',
   ];
 
@@ -86,7 +86,7 @@ function updateReadme(readmePath, telemetryBlock) {
 
 (function main() {
   const now = new Date();
-  console.log(`[TELEMETRY] Synchronizing telemetry at ${now.toISOString()} ...`);
+  console.log(`[TELEMETRY] Synchronizing snapshot at ${now.toISOString()} ...`);
   const telemetryBlock = buildTelemetryBlock(now);
   updateReadme(README_PATH, telemetryBlock);
 })();
