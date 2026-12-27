@@ -65,10 +65,10 @@ I prioritize clear data modeling, honest attribution between personal and team o
 ---
 
 ### 6. AgentGate — MCP Security Gateway & Observability Control Plane *(Public)*
-> **Context:** Multi-tenant security gateway and observability control plane for Model Context Protocol (MCP) tool invocations (`MIT`, v1.1.0).
+> **Context:** Multi-tenant security gateway and observability control plane for Model Context Protocol (MCP) tool invocations (`MIT`, `v1.2.0`).
 
-- **Architecture & features:** 5-stage interception pipeline (tenant/quarantine check, token-bucket RPM limiter, DLP secret/PII redaction incl. Indonesian NIK, declarative priority policy engine, and execution gating), HITL approval state machine, AES-256-GCM Secret Vault with versioned rotation & HTTP proxy Bearer injection, HMAC-signed webhook DLQ replay, SHA-256 audit hash-chain verifier, fail-closed 5-role RBAC, SEP-1865 MCP App UI resource, and React 19 control plane (10 views).
-- **Persistence & infra:** Built-in `node:sqlite` (WAL + FK) for zero-setup runs alongside PostgreSQL 16 + `FORCE ROW LEVEL SECURITY` migrations and transaction helper, non-root Docker image, and GitHub Actions CI (`typecheck`, `lint`, `format:check`, `18/18` tests, `vite build`, `npm audit`).
+- **Architecture & features:** 5-stage interception pipeline (tenant/quarantine/paused-server check, token-bucket RPM limiter, DLP secret/PII redaction incl. Indonesian NIK, declarative priority policy engine with prototype-traversal guards, and execution gating), HITL approval state machine, AES-256-GCM Secret Vault with versioned rotation & HTTP proxy Bearer injection, HMAC-signed webhook DLQ replay with hardened SSRF defenses (`v1.1.1`), SHA-256 audit hash-chain verifier, fail-closed 5-role RBAC, SEP-1865 MCP App UI resource, and full CRUD React 19 control plane (10 views, `v1.2.0`).
+- **Persistence & infra:** Built-in `node:sqlite` (WAL + FK) for zero-setup runs alongside PostgreSQL 16 + `FORCE ROW LEVEL SECURITY` migrations and transaction helper, non-root Docker image, and GitHub Actions CI (`typecheck`, `lint`, `format:check`, `23/23` tests across `10` suites, `vite build`, `npm audit`).
 - **Stack:** `TypeScript` · `Node.js 22` · `React 19` · `Vite 6` · `Tailwind CSS v4` · `Zod 4` · `PostgreSQL 16` · `SQLite` · `Docker` · `GitHub Actions`
 - **Links:** [Public Repo](https://github.com/JexyDev/agentgate) · [Architecture (SAD)](https://github.com/JexyDev/agentgate/blob/main/docs/SAD.md) · [Threat Model](https://github.com/JexyDev/agentgate/blob/main/docs/THREAT_MODEL.md)
 
