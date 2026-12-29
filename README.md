@@ -75,12 +75,12 @@ I prioritize clear data modeling, honest attribution between personal and team o
 ---
 
 ### 7. SkillGuard — Pre-Install AI Agent Skill & MCP Config Scanner *(Public)*
-> **Context:** Zero-dependency static security & supply-chain scanner complementing AgentGate (`MIT`, `v1.0.1` — *pre-install* audit + *runtime* policy gateway).
+> **Context:** Zero-dependency static security & supply-chain scanner complementing AgentGate (`MIT`, `v1.1.0` — *pre-install* audit + *runtime* policy gateway).
 
-- **Architecture & features:** **30 detection rules across 7 threat categories** (prompt injection with negation/HTTP-route guards, Trojan Source / zero-width Unicode stealth, dangerous shell execution, hardcoded & high-entropy secrets, data exfiltration sinks, MCP config supply-chain flaws, and `SKILL.md` hygiene), inline suppression (`skillguard-ignore`), symlink-safe traversal, **SARIF 2.1.0** / JSON / Markdown / text reporters, and reusable composite GitHub Action (`action.yml`).
-- **Verification:** Strict TypeScript, zero runtime dependencies, `16/16` automated tests across `6` suites, self-scan `0/100`, AgentGate scan (`72` files) `0/100`, and GitHub Actions CI green.
+- **Architecture & features:** **35 detection rules across 8 threat categories** (prompt injection with negation/HTTP-route guards, Trojan Source / zero-width Unicode stealth, dangerous shell execution, hardcoded & high-entropy secrets, data exfiltration sinks, MCP config supply-chain flaws, GitHub Actions CI/CD supply-chain risks, and `SKILL.md` hygiene), inline suppression (`skillguard-ignore`), symlink-safe traversal, **SARIF 2.1.0** / JSON / Markdown / text reporters, and reusable composite GitHub Action (`action.yml`).
+- **Verification:** Strict TypeScript, zero runtime dependencies, `21/21` automated tests across `7` suites, self-scan `0/100`, AgentGate CI scan green.
 - **Stack:** `TypeScript` · `Node.js 22` · `SARIF 2.1.0` · `GitHub Actions`
-- **Links:** [Public Repo](https://github.com/JexyDev/skillguard) · [Release v1.0.1](https://github.com/JexyDev/skillguard/releases/tag/v1.0.1)
+- **Links:** [Public Repo](https://github.com/JexyDev/skillguard) · [Release v1.1.0](https://github.com/JexyDev/skillguard/releases/tag/v1.1.0)
 
 ---
 
